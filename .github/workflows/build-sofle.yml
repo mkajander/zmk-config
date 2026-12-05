@@ -7,6 +7,9 @@ on:
       - "sofle/**"
       - ".github/workflows/build-sofle.yml"
 
+permissions:
+  contents: read
+
 env:
   # Keebart's Vial firmware, branch "vial". Change this to update.
   KEEBART_REPO: https://github.com/Keebart/vial-qmk-keebart.git
@@ -21,10 +24,11 @@ jobs:
       - uses: actions/checkout@v4
         with:
           path: config
+          persist-credentials: false
 
       - name: Get the Keebart firmware source
         run: |
-          git config --global --add safe.directory '*'
+          git config --global --add safe.directory "$PWD/qmk"
           git clone --filter=blob:none "$KEEBART_REPO" qmk
           git -C qmk checkout "$KEEBART_REF"
           git -C qmk submodule update --init --recursive --depth 1
