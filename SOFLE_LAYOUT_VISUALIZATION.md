@@ -109,7 +109,7 @@ The Sofle uses custom Vial firmware from [`sofle/keymap`](sofle/keymap). It is t
 | 9 Game | The RGB effect that is set in Vial |
 
 On layers 1 to 5, only the keys that have a keycode on that layer are lit. A held layer shows its color also when the game layer is on.
-The brightness setting in Vial controls all colors.
+The brightness setting in Vial controls all colors. The firmware limits the brightness to 50 of 255, the same as the firmware that came on the keyboard.
 
 The workflow **Build Sofle firmware** builds the firmware when `sofle/` changes. Get the `.uf2` file from the `sofle-firmware` artifact of the run.
 
@@ -118,7 +118,8 @@ The workflow **Build Sofle firmware** builds the firmware when `sofle/` changes.
 Flashing a new firmware build resets the keymap. Make sure that `current-sofle.vil` is up to date before you start.
 
 1. Disconnect the cable between the halves.
-2. Hold the outer key of the top row (`Esc` on the left half, `§` on the right half) and connect that half to the computer. A drive with the name `RPI-RP2` appears.
+2. Hold the outer key of the top row (`Esc` on the left half, `§` on the right half) and connect that half to the computer. A drive with the name `RPI-RP2` appears. This also erases the keymap and the lighting settings on that half.
+   If the drive does not appear, use the two holes on the bottom of the half: hold **BOOT**, push and release **RESET**, then release **BOOT**.
 3. Copy the `.uf2` file to the drive. The half restarts when the copy is complete.
 4. Do steps 2 and 3 for the other half.
 5. Connect the halves again and connect the left half to the computer.
