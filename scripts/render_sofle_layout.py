@@ -21,6 +21,8 @@ LAYERS = {
     1: ("Symbols", "hold L1 (left thumb)"),
     2: ("Function and navigation", "hold L2 (right thumb)"),
     3: ("Numbers and math", "hold L3, or double tap L3 to lock"),
+    4: ("Game shift", "hold L4 on the game layer (left thumb)"),
+    5: ("Game numpad", "hold L5 on the game layer (left thumb)"),
     9: ("Game", "toggle with the combo Esc + § + 1 + 0"),
 }
 
@@ -147,8 +149,11 @@ def render(vil, layer):
                 # Show the base key in gray: this position falls through.
                 base_code = base[row][col]
                 label, sub, base_kind = legend(base_code, vil)
+                held_here = any(other[row][col] == f"MO({layer})" for other in vil["layout"])
                 if base_code == f"LT{layer}(KC_NO)" or tap_dance_layer(vil, base_code) == layer:
                     kind = "held"
+                elif held_here:
+                    label, sub, kind = f"L{layer}", "hold", "held"
                 elif base_kind in ("trans", "none"):
                     label = sub = ""
             draw_key(out, x, y, label, sub, kind)

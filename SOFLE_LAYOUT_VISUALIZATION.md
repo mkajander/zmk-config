@@ -21,9 +21,11 @@ On a different OS layout, the symbol keys make different characters.
 | 1 | Symbols | Hold `L1` on the left thumb |
 | 2 | Function and navigation | Hold `L2` on the right thumb |
 | 3 | Numbers and math | Hold `L3` on the right thumb. Double tap `L3` to lock the layer. |
+| 4 | Game shift | Hold `L4` on the left thumb while layer 9 is on |
+| 5 | Game numpad | Hold `L5` on the left thumb while layer 9 is on |
 | 9 | Game | Press Esc + § + 1 + 0 at the same time. Do it again to go back. |
 
-Layers 4 to 8 are empty.
+Layers 6 to 8 are empty.
 
 ### Layer 0: Base
 
@@ -62,12 +64,29 @@ Layers 4 to 8 are empty.
 - The left home row has the numeric keypad operators.
 - The right home row has `% ^ & | ( )`.
 
+### Layer 4: Game shift
+
+![Layer 4: Game shift](images/sofle/layer-4.svg)
+
+- The left hand sends the keys of the right hand, so that you can bind them in a game without releasing the mouse.
+- The number row sends `6` to `0`. `Q E R T` send `Y I O P`. `F G` send `L Ö`. `Z X C V B` send `N M , . -`.
+- `W A S D` do not change, so that you can move while you hold `L4`.
+- `Shift`, `Ctrl`, and `Alt` work together with `L4`. For example, `Shift` + `L4` + `1` sends `Shift` + `6`.
+
+### Layer 5: Game numpad
+
+![Layer 5: Game numpad](images/sofle/layer-5.svg)
+
+- The left hand sends numeric keypad keys. A game sees them as different keys from the number row.
+- The number row sends numpad `1` to `5`. `Q E R T` send numpad `6` to `9`. `F G` send numpad `0` and `.`. `Z X C V` send numpad `/ * - +`.
+- `W A S D` and `B` do not change.
+- Num Lock must be on. If Num Lock is off, the numpad keys send navigation keys (`End`, `↓`, and others) instead of numbers.
+
 ### Layer 9: Game
 
 ![Layer 9: Game](images/sofle/layer-9.svg)
 
-- The left thumb keys are `Alt`, `Alt`, `Ctrl`, `Ctrl`, and `Space`. This layer has no `L1` key and no left `GUI` key.
-- `Tab` replaces the second `Esc` in the left outer column.
+- All keys are the same as on the base layer, except two on the left thumb: `L1` becomes `L4`, and `GUI` becomes `L5`. Hold them for layers 4 and 5.
 - `L2` and `L3` on the right thumb continue to work.
 
 ## Combos and tap dances
