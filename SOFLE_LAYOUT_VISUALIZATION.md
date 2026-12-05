@@ -94,6 +94,37 @@ Layers 6 to 8 are empty.
 - **Combo 0:** Esc + § + 1 + 0 toggles layer 9. These are the four corner keys of the number row.
 - **Tap dance 3:** hold for layer 3 (`MO(3)`), double tap to toggle layer 3 (`TG(3)`). The tapping term is 200 ms. The `L3` key on the right thumb uses it.
 
+## Firmware and lighting
+
+The Sofle uses custom Vial firmware from [`sofle/keymap`](sofle/keymap). It is the Keebart Vial keymap with a lighting color for each layer ([`layer_lights.c`](sofle/keymap/layer_lights.c)):
+
+| Layer | Lighting |
+|-------|----------|
+| 0 Base | All keys white |
+| 1 Symbols | Purple |
+| 2 Function and navigation | Green |
+| 3 Numbers and math | Blue |
+| 4 Game shift | Yellow |
+| 5 Game numpad | Cyan |
+| 9 Game | The RGB effect that is set in Vial |
+
+On layers 1 to 5, only the keys that have a keycode on that layer are lit. A held layer shows its color also when the game layer is on.
+The brightness setting in Vial controls all colors.
+
+The workflow **Build Sofle firmware** builds the firmware when `sofle/` changes. Get the `.uf2` file from the `sofle-firmware` artifact of the run.
+
+### Flash the firmware
+
+Flashing a new firmware build resets the keymap. Make sure that `current-sofle.vil` is up to date before you start.
+
+1. Disconnect the cable between the halves.
+2. Hold the outer key of the top row (`Esc` on the left half, `§` on the right half) and connect that half to the computer. A drive with the name `RPI-RP2` appears.
+3. Copy the `.uf2` file to the drive. The half restarts when the copy is complete.
+4. Do steps 2 and 3 for the other half.
+5. Connect the halves again and connect the left half to the computer.
+6. In Vial, load `current-sofle.vil` with **File > Load saved layout**. If Vial asks you to unlock the keyboard, hold the outer keys of the top row on the two halves.
+7. Make sure that the RGB effect in Vial is correct. The game layer uses it.
+
 ## Update the images
 
 The script [`scripts/render_sofle_layout.py`](scripts/render_sofle_layout.py) makes the images from `current-sofle.vil`.
