@@ -58,7 +58,7 @@
 <text x="272.0" y="366.8" font-size="14" font-weight="400" fill="#424a53" text-anchor="middle">Ctrl</text>
 <rect x="306.0" y="333.8" width="56" height="56.0" rx="8" fill="#ddf4ff" stroke="#54aeff" stroke-width="1.5"/>
 <text x="334.0" y="362.6" font-size="19" font-weight="600" fill="#0550ae" text-anchor="middle">L1</text>
-<text x="334.0" y="381.8" font-size="9.5" fill="#0550ae" opacity="0.75" text-anchor="middle">hold</text>
+<text x="334.0" y="381.8" font-size="9.5" fill="#0550ae" opacity="0.75" text-anchor="middle">mo</text>
 <rect x="374.2" y="343.1" width="56" height="56.0" rx="8" fill="#eaeef2" stroke="#afb8c1" stroke-width="1.5"/>
 <text x="402.2" y="375.4" font-size="12" font-weight="400" fill="#424a53" text-anchor="middle">Space</text>
 <rect x="411.4" y="262.5" width="56" height="56.0" rx="8" fill="#ffffff" stroke="#afb8c1" stroke-width="1.5"/>
@@ -120,7 +120,7 @@
 <text x="730.8" y="381.8" font-size="9.5" fill="#0550ae" opacity="0.75" text-anchor="middle">hold / 2×</text>
 <rect x="640.8" y="333.8" width="56" height="56.0" rx="8" fill="#ddf4ff" stroke="#54aeff" stroke-width="1.5"/>
 <text x="668.8" y="362.6" font-size="19" font-weight="600" fill="#0550ae" text-anchor="middle">L2</text>
-<text x="668.8" y="381.8" font-size="9.5" fill="#0550ae" opacity="0.75" text-anchor="middle">hold</text>
+<text x="668.8" y="381.8" font-size="9.5" fill="#0550ae" opacity="0.75" text-anchor="middle">mo</text>
 <rect x="572.6" y="343.1" width="56" height="56.0" rx="8" fill="#eaeef2" stroke="#afb8c1" stroke-width="1.5"/>
 <text x="600.6" y="375.4" font-size="12" font-weight="400" fill="#424a53" text-anchor="middle">Enter</text>
 <rect x="535.4" y="262.5" width="56" height="56.0" rx="8" fill="#ffffff" stroke="#afb8c1" stroke-width="1.5"/>
