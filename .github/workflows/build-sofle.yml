@@ -1,0 +1,43 @@
+name: Build Sofle firmware
+
+on:
+  workflow_dispatch:
+  push:
+    paths:
+      - "sofle/**"
+      - ".github/workflows/build-sofle.yml"
+
+env:
+  # Keebart's Vial firmware, branch "vial". Change this to update.
+  KEEBART_REPO: https://github.com/Keebart/vial-qmk-keebart.git
+  KEEBART_REF: 63e2d6248209f1926e60daa5b950c771cf09d837
+  KEYMAP: layer_lights
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    container: ghcr.io/qmk/qmk_cli
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          path: config
+
+      - name: Get the Keebart firmware source
+        run: |
+          git config --global --add safe.directory '*'
+          git clone --filter=blob:none "$KEEBART_REPO" qmk
+          git -C qmk checkout "$KEEBART_REF"
+          git -C qmk submodule update --init --recursive --depth 1
+
+      - name: Add the keymap
+        run: cp -r config/sofle/keymap "qmk/keyboards/keebart/sofle_choc_pro/keymaps/$KEYMAP"
+
+      - name: Build
+        working-directory: qmk
+        run: make "keebart/sofle_choc_pro:$KEYMAP"
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: sofle-firmware
+          path: qmk/*.uf2
+          if-no-files-found: error
