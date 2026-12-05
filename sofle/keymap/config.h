@@ -5,3 +5,9 @@
 
 // Per-layer lighting (layer_lights.c) sends the lit keys to the other half.
 #define SPLIT_TRANSACTION_IDS_USER RPC_ID_USER_LAYER_LIGHTS
+
+// The firmware that came on the board limits brightness to 50. Keebart's
+// newer source allows 100. Keep 50, so that the lighting is as bright as
+// before and draws the same current at the same slider position.
+#undef RGB_MATRIX_MAXIMUM_BRIGHTNESS
+#define RGB_MATRIX_MAXIMUM_BRIGHTNESS 50

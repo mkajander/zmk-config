@@ -33,6 +33,7 @@
 #define RESEND_INTERVAL_MS 500
 
 _Static_assert(RGB_MATRIX_LED_COUNT <= 64, "the LED mask is 64 bits");
+_Static_assert(RGB_MATRIX_MAXIMUM_BRIGHTNESS == 50, "config.h must set the brightness limit");
 
 typedef struct __attribute__((packed)) {
     uint8_t  layer;
